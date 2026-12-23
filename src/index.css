@@ -7,11 +7,20 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     overflow-x: clip;
+    touch-action: manipulation;
   }
   body {
     @apply bg-canvas text-ink font-sans antialiased selection:bg-primary/15 selection:text-primary-800;
     font-feature-settings: 'cv11', 'ss01';
     overflow-x: clip;
+    touch-action: manipulation;
+  }
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
   main > * {
     min-width: 0;
