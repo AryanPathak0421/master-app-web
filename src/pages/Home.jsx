@@ -3,7 +3,7 @@ import { Link, useNavigate, useOutletContext } from 'react-router-dom'
 import {
   Siren, UtensilsCrossed, ShoppingBag, ShoppingCart,
   ArrowRight, Radio, Search, Star, Plus, ChevronRight,
-  Flame, Sparkles, Tag, ShieldCheck, X, ChefHat, Menu, Bell,
+  Flame, Sparkles, Tag, ShieldCheck, ChefHat, Menu, Bell,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import PostComposer from '../components/cards/PostComposer'
@@ -46,7 +46,6 @@ export default function Home() {
   const [q, setQ] = useState('')
   const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [quickPill, setQuickPill] = useState('Trending')
-  const [showSosFab, setShowSosFab] = useState(true)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -408,34 +407,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-      {/* Floating Quick SOS / Help Widget (shifts up when cart bar is visible) */}
-      {showSosFab && (
-        <div
-          className={cn(
-            'fixed right-3 z-30 flex items-center gap-1.5 rounded-2xl border border-line bg-surface/95 p-1.5 pr-2.5 shadow-pop backdrop-blur-md lg:right-6',
-            cartCount > 0 ? 'bottom-36 lg:bottom-24' : 'bottom-20 lg:bottom-6',
-          )}
-        >
-          <Link to="/app/sos" className="flex items-center gap-2 rounded-xl px-1.5 py-0.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-danger text-white shadow-sm">
-              <Siren className="h-4 w-4" />
-            </span>
-            <span className="text-left">
-              <span className="block text-[11px] font-extrabold leading-tight text-ink">Instant</span>
-              <span className="block text-[11px] font-bold leading-tight text-danger">SOS Help</span>
-            </span>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setShowSosFab(false)}
-            aria-label="Dismiss SOS quick button"
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-canvas text-ink-soft hover:text-ink"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      )}
     </div>
   )
 }
