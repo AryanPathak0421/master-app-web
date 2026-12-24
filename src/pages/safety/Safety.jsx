@@ -25,6 +25,7 @@ export default function Safety() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/banner-safety.jpg"
         gif="/media/shield-pulse.gif"
         eyebrow="Verified Identity"

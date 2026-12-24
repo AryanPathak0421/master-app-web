@@ -239,8 +239,8 @@ export default function Food() {
 
   return (
     <div className="grid min-w-0 w-full grid-cols-1 gap-5">
-      {/* Curved Dark Search + Story Category Header (inspired by reference food UI) */}
-      <div className="overflow-hidden rounded-3xl bg-gradient-to-b from-[#16362B] to-[#112A22] p-4 text-white shadow-pop sm:p-5">
+      {/* Curved Dark Search + Story Category Header (full width edge-to-edge on mobile/tablet) */}
+      <div className="-mx-3 -mt-5 w-[calc(100%+1.5rem)] overflow-hidden rounded-b-[28px] bg-gradient-to-b from-[#16362B] to-[#112A22] p-4 text-white shadow-pop sm:-mx-5 sm:w-[calc(100%+2.5rem)] sm:p-5 lg:mx-0 lg:mt-0 lg:w-full lg:rounded-3xl">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img src="/media/chef-steam.gif" alt="" className="h-10 w-10 rounded-xl bg-white/10 p-1" />
@@ -317,6 +317,7 @@ export default function Food() {
         <>
           <VisualBanner
             compact
+            bleed
             image="/images/banner-food.jpg"
             gif="/media/chef-steam.gif"
             eyebrow="Zero-Waste & Fresh"

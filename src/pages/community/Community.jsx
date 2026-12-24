@@ -26,6 +26,7 @@ export default function Community() {
   return (
     <div className="grid gap-5">
       <VisualBanner
+        bleed
         image="/images/post-community.jpg"
         gif="/media/radar-live.gif"
         eyebrow={`${neighbourhood.city} • ${neighbourhood.zone}`}

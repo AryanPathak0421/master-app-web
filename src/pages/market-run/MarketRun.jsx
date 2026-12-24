@@ -43,6 +43,7 @@ export default function MarketRun() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/biz-grocery.jpg"
         gif="/media/courier-route.gif"
         eyebrow="Shared Errands"

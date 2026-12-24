@@ -149,6 +149,7 @@ export default function Marketplace() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/banner-marketplace.jpg"
         eyebrow="Verified Neighbours"
         title="Declutter or discover pre-loved essentials"

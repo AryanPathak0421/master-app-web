@@ -125,6 +125,7 @@ export default function Businesses() {
         <>
           <VisualBanner
             compact
+            bleed
             image="/images/biz-grocery.jpg"
             eyebrow="Shop Local"
             title="Trusted neighbourhood stores & services"

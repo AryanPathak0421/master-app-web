@@ -71,6 +71,7 @@ export default function Parties() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/banner-parties.jpg"
         gif="/media/celebration-motion.gif"
         eyebrow="Social Calendar"

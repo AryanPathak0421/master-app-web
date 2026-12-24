@@ -26,6 +26,7 @@ export default function Luggage() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/hero-neighbourhood.jpg"
         gif="/media/courier-route.gif"
         eyebrow="Intercity Courier"

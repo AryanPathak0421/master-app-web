@@ -23,6 +23,7 @@ export default function Bestie() {
 
       <VisualBanner
         compact
+        bleed
         image="/images/banner-parties.jpg"
         gif="/media/celebration-motion.gif"
         eyebrow={`Circle • ${myBesties.length} / 10`}

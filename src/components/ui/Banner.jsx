@@ -20,6 +20,7 @@ export function VisualBanner({
   rightSlot,
   className,
   compact = false,
+  bleed = false,
 }) {
   const toneGradients = {
     primary: 'from-dark/90 via-dark/70 to-primary-900/45',
@@ -31,7 +32,10 @@ export function VisualBanner({
   return (
     <div
       className={cn(
-        'group relative overflow-hidden rounded-2xl border border-line/80 bg-dark text-white shadow-card',
+        'group relative overflow-hidden bg-dark text-white shadow-card',
+        bleed
+          ? '-mx-3 w-[calc(100%+1.5rem)] rounded-none border-y border-line/80 sm:-mx-5 sm:w-[calc(100%+2.5rem)] lg:mx-0 lg:w-full lg:rounded-2xl lg:border'
+          : 'w-full rounded-2xl border border-line/80',
         compact ? 'min-h-[156px]' : 'min-h-[196px] sm:min-h-[224px]',
         className,
       )}
@@ -46,7 +50,7 @@ export function VisualBanner({
       )}
       <div className={cn('absolute inset-0 bg-gradient-to-r', toneGradients[tone] || toneGradients.primary)} />
 
-      <div className={cn('relative z-10 flex h-full min-w-0 flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-7', compact && 'p-4 sm:p-5')}>
+      <div className={cn('relative z-10 flex h-full min-w-0 flex-col justify-between gap-4 sm:flex-row sm:items-center', compact ? 'p-4 sm:p-5' : 'p-4 sm:p-7')}>
         <div className="min-w-0 max-w-xl">
           {eyebrow && (
             <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white/95 backdrop-blur-md">
@@ -99,7 +103,7 @@ export function VisualBanner({
 /**
  * Interactive rotating spotlight banner carousel for the Home feed & discovery views.
  */
-export function BannerCarousel({ slides = [], autoPlayMs = 6000, className }) {
+export function BannerCarousel({ slides = [], autoPlayMs = 6000, className, bleed = true }) {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
@@ -112,8 +116,8 @@ export function BannerCarousel({ slides = [], autoPlayMs = 6000, className }) {
   const current = slides[index]
 
   return (
-    <div className={cn('relative', className)}>
-      <VisualBanner {...current} />
+    <div className={cn('relative w-full', className)}>
+      <VisualBanner {...current} bleed={bleed} />
 
       {slides.length > 1 && (
         <div className="mt-2.5 flex items-center justify-between px-1">

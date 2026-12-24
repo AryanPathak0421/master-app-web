@@ -212,7 +212,7 @@ export default function MemberLayout() {
         </div>
       </header>
 
-      <div className={cn('mx-auto flex max-w-[1440px] gap-5 px-3 sm:px-5', isHome && 'px-0 sm:px-0 lg:px-5')}>
+      <div className={cn('mx-auto flex max-w-[1440px] gap-5', isHome ? 'px-0 lg:px-5' : 'px-3 sm:px-5')}>
         {/* Left sidebar (desktop) */}
         <aside className="hidden w-[236px] shrink-0 lg:block">
           <div className="sticky top-[84px] flex max-h-[calc(100vh-100px)] flex-col gap-3 pb-4">
@@ -235,7 +235,16 @@ export default function MemberLayout() {
         </aside>
 
         {/* Main content */}
-        <main className={cn('min-w-0 w-full flex-1 py-5 pb-24 lg:pb-8', isHome && 'pt-0 lg:pt-5', fullBleed && 'py-0')}>
+        <main
+          className={cn(
+            'min-w-0 w-full flex-1',
+            fullBleed
+              ? 'py-0'
+              : isHome
+                ? 'pt-0 pb-24 lg:pt-5 lg:pb-8'
+                : 'py-5 pb-24 lg:pb-8',
+          )}
+        >
           <Outlet context={{ openMenu: () => setMobileNavOpen(true), openNotif: () => setNotifOpen(true) }} />
         </main>
 
