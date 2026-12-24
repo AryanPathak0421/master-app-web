@@ -4,18 +4,21 @@ import {
   Siren, UtensilsCrossed, ShoppingBag, ShoppingCart,
   ArrowRight, Radio, Search, Star, Plus, ChevronRight,
   Flame, Sparkles, Tag, ShieldCheck, ChefHat, Menu, Bell,
+  PartyPopper, Luggage, CalendarDays, MapPin, Users, UserPlus, Heart,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import PostComposer from '../components/cards/PostComposer'
 import PostCard from '../components/cards/PostCard'
+import Avatar from '../components/ui/Avatar'
 import { Tabs } from '../components/ui/Tabs'
-import { BannerCarousel } from '../components/ui/Banner'
-import { Badge } from '../components/ui/Badge'
+import { BannerCarousel, VisualBanner } from '../components/ui/Banner'
+import { Badge, VerifiedBadge } from '../components/ui/Badge'
 import LocationSelector from '../components/navigation/LocationSelector'
 import { ProfileMenu } from '../layouts/MemberLayout'
 import { useToast } from '../components/ui/Toast'
 import {
   communityPosts, communityCategories, foodListings, sosRequests, businesses,
+  marketplaceListings, parties, marketRuns, luggageTrips, peopleNearby,
 } from '../mock/data'
 import { cn, inr } from '../lib/cn'
 
@@ -38,7 +41,7 @@ const storyCategories = [
 ]
 
 export default function Home() {
-  const { user, neighbourhood, addToCart, cartCount } = useApp()
+  const { user, neighbourhood, addToCart, cartCount, isSaved, toggleSaved } = useApp()
   const { openMenu, openNotif } = useOutletContext() || {}
   const toast = useToast()
   const navigate = useNavigate()
@@ -420,6 +423,175 @@ export default function Home() {
             {posts.map((p) => <PostCard key={p.id} post={p} />)}
           </div>
         </div>
+
+        {/* Buy & Sell — Pre-Loved Deals Near You */}
+        <section className="grid min-w-0 w-full grid-cols-1 gap-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-sm shadow-primary/25">
+                <ShoppingBag className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-ink">Buy &amp; Sell Near You</h2>
+                <p className="text-xs text-ink-soft">Pre-loved deals within walking distance</p>
+              </div>
+            </div>
+            <Link to="/app/marketplace" className="flex items-center gap-0.5 text-xs font-bold text-primary hover:underline">
+              View All <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="flex min-w-0 w-full gap-3 overflow-x-auto no-scrollbar pb-1">
+            {marketplaceListings.slice(0, 6).map((m) => {
+              const saved = isSaved(m.id)
+              return (
+                <div key={m.id} className="card-interactive group relative w-48 shrink-0 overflow-hidden sm:w-52">
+                  <Link to={`/app/marketplace/${m.id}`} className="relative block h-32 overflow-hidden bg-canvas">
+                    <img src={m.image} alt={m.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <Badge tone="neutral" className="absolute left-2 top-2 bg-surface/90 backdrop-blur-sm">{m.condition}</Badge>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => toggleSaved(m.id)}
+                    aria-label="Save listing"
+                    className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-surface/90 shadow-sm"
+                  >
+                    <Heart className={cn('h-3.5 w-3.5', saved ? 'fill-danger text-danger' : 'text-ink-soft')} />
+                  </button>
+                  <Link to={`/app/marketplace/${m.id}`} className="block p-3">
+                    <p className="tabular text-base font-extrabold text-ink">{inr(m.price)}</p>
+                    <h3 className="mt-0.5 truncate text-xs font-bold text-ink sm:text-sm">{m.title}</h3>
+                    <p className="mt-1 flex items-center gap-1 text-[11px] text-ink-soft">
+                      <MapPin className="h-3 w-3 text-primary" /> {m.distance} • {m.seller}
+                    </p>
+                  </Link>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Weekend Gatherings & Neighbour Parties */}
+        <section className="grid min-w-0 w-full grid-cols-1 gap-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <img src="/media/celebration-motion.gif" alt="" className="h-9 w-9 rounded-xl border border-line bg-surface p-0.5" />
+              <div>
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-ink">Neighbour Parties</h2>
+                <p className="text-xs text-ink-soft">Weekend socials &amp; potlucks</p>
+              </div>
+            </div>
+            <Link to="/app/parties" className="flex items-center gap-0.5 text-xs font-bold text-secondary-600 hover:underline">
+              View All <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="flex min-w-0 w-full gap-3 overflow-x-auto no-scrollbar pb-1">
+            {parties.map((e) => (
+              <Link key={e.id} to="/app/parties" className="card-interactive group w-64 shrink-0 overflow-hidden">
+                <div className="relative h-28 overflow-hidden bg-canvas">
+                  <img src={e.image} alt={e.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-dark/65 via-transparent to-transparent" />
+                  <Badge tone={e.type === 'Free' ? 'success' : e.type === 'Potluck' ? 'secondary' : 'primary'} className="absolute left-2.5 top-2.5">
+                    {e.type}{e.type === 'Paid' ? ` • ${inr(e.fee)}` : ''}
+                  </Badge>
+                  <span className="absolute bottom-2 left-2.5 flex items-center gap-1 text-[11px] font-bold text-white">
+                    <CalendarDays className="h-3 w-3 text-secondary-300" /> {e.date} • {e.time}
+                  </span>
+                </div>
+                <div className="p-3">
+                  <h3 className="truncate text-sm font-bold text-ink">{e.name}</h3>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-soft">
+                    <MapPin className="h-3 w-3 text-primary" /> {e.area} • {e.joined}/{e.seats} joined
+                  </p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                    <div className="h-full rounded-full bg-secondary" style={{ width: `${(e.joined / e.seats) * 100}%` }} />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Active Market Runs & Share Luggage Split */}
+        <section className="grid gap-3 sm:grid-cols-2">
+          <Link to="/app/market-run" className="card-interactive flex items-center gap-3.5 p-4">
+            <img src="/media/courier-route.gif" alt="" className="h-12 w-14 shrink-0 rounded-xl bg-success/10 p-1 object-contain" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-success">Market Run</span>
+                <Badge tone="success">{marketRuns[0].slots - marketRuns[0].used} slots left</Badge>
+              </div>
+              <p className="mt-0.5 truncate text-sm font-bold text-ink">{marketRuns[0].runner} ({marketRuns[0].destination})</p>
+              <p className="text-xs text-ink-soft">Leaving {marketRuns[0].leaving} • Fee {inr(marketRuns[0].fee)}</p>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-ink-soft" />
+          </Link>
+
+          <Link to="/app/luggage" className="card-interactive flex items-center gap-3.5 p-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Luggage className="h-6 w-6" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-extrabold uppercase tracking-wide text-primary">Share Luggage</span>
+                <Badge tone="success">KYC Verified</Badge>
+              </div>
+              <p className="mt-0.5 truncate text-sm font-bold text-ink">{luggageTrips[0].from} to {luggageTrips[0].to}</p>
+              <p className="text-xs text-ink-soft">{luggageTrips[0].date} • Up to {luggageTrips[0].capacity} • {inr(luggageTrips[0].price)}</p>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-ink-soft" />
+          </Link>
+        </section>
+
+        {/* People Nearby & Bestie Circle */}
+        <section className="grid min-w-0 w-full grid-cols-1 gap-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Users className="h-4 w-4" />
+              </span>
+              <h2 className="text-sm font-extrabold uppercase tracking-wide text-ink">Neighbours to Connect</h2>
+            </div>
+            <Link to="/app/bestie" className="flex items-center gap-0.5 text-xs font-bold text-primary hover:underline">
+              Bestie Corner <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="flex min-w-0 w-full gap-3 overflow-x-auto no-scrollbar pb-1">
+            {peopleNearby.map((p) => (
+              <div key={p.id} className="card-interactive flex w-40 shrink-0 flex-col items-center p-3.5 text-center">
+                <Avatar name={p.name} size="md" />
+                <p className="mt-2 flex max-w-full items-center gap-1 truncate text-sm font-bold text-ink">
+                  <span className="truncate">{p.name}</span>
+                  {p.verified && <VerifiedBadge className="h-3.5 w-3.5 shrink-0" />}
+                </p>
+                <p className="text-[11px] text-ink-soft">{p.distance} • {p.mutual} mutual</p>
+                <button
+                  type="button"
+                  onClick={() => toast(`Connection request sent to ${p.name}`, { type: 'success' })}
+                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-primary/10 py-1.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
+                >
+                  <UserPlus className="h-3.5 w-3.5" /> Connect
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Trust & Safety Footer Strip */}
+        <VisualBanner
+          compact
+          bleed
+          image="/images/banner-safety.jpg"
+          gif="/media/shield-pulse.gif"
+          eyebrow="Trust & Safety"
+          title="Your privacy stays protected"
+          description="Only approximate area distances are shared—never your exact GPS coordinates. Manage ghost mode anytime."
+          ctaLabel="Safety Centre"
+          ctaTo="/app/safety"
+          tone="success"
+        />
       </div>
     </div>
   )
