@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  Siren, Phone, Plus, Clock, MapPin, MessageCircle, Check, HandCoins, HelpCircle,
+  Plus, Clock, MapPin, MessageCircle, Check, HandCoins, HelpCircle,
   ShieldAlert, Radio, ChevronRight,
 } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
@@ -66,25 +66,6 @@ export default function SOS() {
     <div className="grid gap-5">
       <PageHeader title="Instant Requirement & SOS" subtitle="Urgent help, matched with neighbours in real time" gif="/media/radar-live.gif" tone="danger"
         actions={<Button variant="danger" onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" /> New request</Button>} />
-
-      {/* Emergency shortcuts */}
-      <div className="card border-danger/30 bg-danger/[0.04] p-4 sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3 flex-1">
-            <img src="/media/shield-pulse.gif" alt="" className="h-11 w-11 shrink-0 rounded-xl bg-surface p-1 shadow-sm" />
-            <div>
-              <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
-                <ShieldAlert className="h-4 w-4 text-danger" /> In a real emergency, call official services first
-              </p>
-              <p className="mt-0.5 text-xs text-ink-soft">Appzeto SOS is neighbour help — never a replacement for official emergency responders.</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a href="tel:112" className="flex items-center gap-2 rounded-xl bg-danger px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-danger/25 transition hover:brightness-95"><Phone className="h-4 w-4" /> 112 Emergency</a>
-            <a href="tel:108" className="flex items-center gap-2 rounded-xl border border-danger/40 bg-surface px-4 py-2.5 text-sm font-bold text-danger transition hover:bg-danger/5"><Phone className="h-4 w-4" /> 108 Ambulance</a>
-          </div>
-        </div>
-      </div>
 
       <div className="grid grid-cols-3 gap-3">
         {[['Urgent near me', sosRequests.length, 'text-danger'], ['Neighbours online', 342, 'text-success'], ['Helped this week', 18, 'text-primary']].map(([l, v, c]) => (
