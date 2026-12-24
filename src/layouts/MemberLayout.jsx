@@ -325,14 +325,36 @@ export default function MemberLayout() {
       )}
 
       {/* Mobile bottom navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-surface/95 shadow-[0_-4px_20px_rgba(24,20,44,0.06)] backdrop-blur-md safe-bottom lg:hidden">
-        <div className="mx-auto flex max-w-md items-center justify-around px-2">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-surface/95 shadow-[0_-6px_24px_rgba(24,20,44,0.08)] backdrop-blur-xl safe-bottom lg:hidden">
+        <div className="mx-auto flex max-w-md items-end justify-around px-2">
           {mobileNav.map((item) =>
             item.center ? (
-              <NavLink key={item.to} to={item.to} className="relative -mt-5">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-danger to-[#c43439] text-white shadow-pop ring-4 ring-surface transition active:scale-95">
-                  <item.icon className="h-6 w-6" />
-                </span>
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'group relative flex flex-1 flex-col items-center justify-end pb-1.5 pt-0.5 text-[10px] font-extrabold tracking-wide transition',
+                    isActive ? 'text-danger' : 'text-danger/85',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span
+                      className={cn(
+                        'relative -mt-6 mb-0.5 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-gradient-to-br from-danger to-[#be2d33] text-white ring-4 ring-surface transition-all duration-200 group-active:scale-95',
+                        isActive
+                          ? 'scale-105 shadow-[0_8px_22px_-3px_rgba(224,66,72,0.65)]'
+                          : 'shadow-[0_6px_16px_-3px_rgba(224,66,72,0.45)]',
+                      )}
+                    >
+                      <span className="absolute inset-0 animate-ping rounded-full bg-danger/35 opacity-25" />
+                      <item.icon className="relative h-5 w-5" />
+                    </span>
+                    <span>{item.label}</span>
+                  </>
+                )}
               </NavLink>
             ) : (
               <NavLink
@@ -341,13 +363,19 @@ export default function MemberLayout() {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition-colors',
+                    'flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition-colors',
                     isActive ? 'text-primary' : 'text-ink-soft',
                   )
                 }
               >
-                <item.icon className="h-5 w-5" />
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    <span className={cn('flex h-7 w-11 items-center justify-center rounded-full transition-colors', isActive && 'bg-primary/10')}>
+                      <item.icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <span>{item.label}</span>
+                  </>
+                )}
               </NavLink>
             ),
           )}
