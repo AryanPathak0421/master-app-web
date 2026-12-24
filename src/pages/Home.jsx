@@ -97,32 +97,40 @@ export default function Home() {
 
   return (
     <div className="grid min-w-0 w-full grid-cols-1 gap-5">
-      {/* Sticky Mobile/Tablet Top Bar (transparent over hero at top, frosted dark glass when scrolled) */}
+      {/* Sticky Mobile/Tablet Top Bar (transparent over hero at top, slim frosted dark bar when scrolled) */}
       <div
         className={cn(
-          'fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] transition-all duration-200 sm:px-5 lg:hidden',
-          scrolled ? 'border-b border-white/10 bg-dark/85 shadow-pop backdrop-blur-xl' : 'bg-transparent',
+          'fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 transition-all duration-200 lg:hidden',
+          scrolled
+            ? 'border-b border-white/10 bg-dark/90 px-2.5 pb-1.5 pt-[max(0.35rem,env(safe-area-inset-top))] shadow-pop backdrop-blur-xl sm:px-4'
+            : 'bg-transparent px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5',
         )}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={openMenu}
             aria-label="Open menu"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55"
+            className={cn(
+              'flex shrink-0 items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55',
+              scrolled ? 'h-8 w-8' : 'h-10 w-10',
+            )}
           >
-            <Menu className="h-5 w-5" />
+            <Menu className={scrolled ? 'h-4 w-4' : 'h-5 w-5'} />
           </button>
-          <LocationSelector hero />
+          <LocationSelector hero compact={scrolled} />
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <Link
             to="/app/cart"
             aria-label="Cart"
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55"
+            className={cn(
+              'relative flex items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55',
+              scrolled ? 'h-8 w-8' : 'h-9 w-9',
+            )}
           >
-            <ShoppingBag className="h-4 w-4" />
+            <ShoppingBag className={scrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
             {cartCount > 0 && (
               <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-secondary px-1 text-[10px] font-bold text-white ring-2 ring-dark">
                 {cartCount}
@@ -132,17 +140,23 @@ export default function Home() {
           <Link
             to="/app/create"
             aria-label="Create"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55"
+            className={cn(
+              'flex items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55',
+              scrolled ? 'h-8 w-8' : 'h-9 w-9',
+            )}
           >
-            <Plus className="h-4 w-4" />
+            <Plus className={scrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
           </Link>
           <button
             type="button"
             onClick={openNotif}
             aria-label="Notifications"
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55"
+            className={cn(
+              'relative flex items-center justify-center rounded-xl border border-white/20 bg-dark/35 text-white backdrop-blur-md transition hover:bg-dark/55',
+              scrolled ? 'h-8 w-8' : 'h-9 w-9',
+            )}
           >
-            <Bell className="h-4 w-4" />
+            <Bell className={scrolled ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
             <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-dark">
               2
             </span>

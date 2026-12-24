@@ -13,25 +13,32 @@ export default function LocationSelector({ compact, hero, full }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'flex items-center gap-2 rounded-xl text-left transition',
+          'flex items-center gap-1.5 rounded-xl text-left transition-all duration-200',
           full && 'w-full justify-between',
           hero
-            ? 'h-10 max-w-full border border-white/20 bg-dark/35 px-2.5 text-white backdrop-blur-md hover:bg-dark/55'
+            ? compact
+              ? 'h-8 max-w-full border border-white/20 bg-dark/45 px-2 text-white backdrop-blur-md hover:bg-dark/65'
+              : 'h-10 max-w-full gap-2 border border-white/20 bg-dark/35 px-2.5 text-white backdrop-blur-md hover:bg-dark/55'
             : compact
               ? 'h-9 max-w-full border border-line bg-canvas/70 px-2.5 hover:border-primary/40 hover:bg-surface'
-              : 'h-10 border border-line bg-canvas/80 px-3 hover:border-primary/40 hover:bg-surface',
+              : 'h-10 gap-2 border border-line bg-canvas/80 px-3 hover:border-primary/40 hover:bg-surface',
         )}
       >
-        <span className="flex min-w-0 items-center gap-2">
-          <span className={cn('flex shrink-0 items-center justify-center rounded-lg', hero ? 'h-7 w-7 bg-secondary text-white' : 'h-7 w-7 bg-primary/10 text-primary')}>
-            <MapPin className={cn('h-4 w-4 shrink-0', hero ? 'text-white' : 'text-primary')} />
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span
+            className={cn(
+              'flex shrink-0 items-center justify-center rounded-lg',
+              hero ? (compact ? 'h-5 w-5 bg-secondary text-white' : 'h-7 w-7 bg-secondary text-white') : 'h-7 w-7 bg-primary/10 text-primary',
+            )}
+          >
+            <MapPin className={cn('shrink-0', hero && compact ? 'h-3 w-3 text-white' : 'h-4 w-4', !hero && 'text-primary')} />
           </span>
           <span className="min-w-0">
             <span className={cn('flex items-center gap-1 truncate text-xs font-bold leading-tight sm:text-sm', hero ? 'text-white' : 'text-ink')}>
               <span className="truncate">{neighbourhood.name}</span>
               {hero && <ChevronDown className="h-3.5 w-3.5 shrink-0 text-white/80" />}
             </span>
-            {(!compact || hero) && (
+            {!compact && (
               <span className={cn('block truncate text-[11px] leading-tight', hero ? 'text-white/75' : 'text-ink-soft')}>
                 {neighbourhood.city} • {neighbourhood.pin}
               </span>
