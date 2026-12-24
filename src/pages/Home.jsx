@@ -105,8 +105,8 @@ export default function Home() {
         className={cn(
           'fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 transition-all duration-200 lg:hidden',
           scrolled
-            ? 'border-b border-white/10 bg-dark/90 px-2.5 pb-1.5 pt-[max(0.35rem,env(safe-area-inset-top))] shadow-pop backdrop-blur-xl sm:px-4'
-            : 'bg-transparent px-3 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5',
+            ? 'border-b border-white/10 bg-dark/90 px-2.5 py-1.5 shadow-pop backdrop-blur-xl sm:px-4'
+            : 'bg-transparent px-3 py-2.5 sm:px-5',
         )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">

@@ -262,7 +262,7 @@ export default function MemberLayout() {
           >
             {/* Sticky drawer header + location selector */}
             <div className="shrink-0 border-b border-line bg-surface">
-              <div className="flex items-center justify-between px-4 py-3.5 pt-[max(0.875rem,env(safe-area-inset-top))]">
+              <div className="flex items-center justify-between px-4 py-3">
                 <Logo />
                 <button
                   onClick={() => setMobileNavOpen(false)}
