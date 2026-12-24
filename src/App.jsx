@@ -9,14 +9,19 @@ const Onboarding = lazy(() => import('./pages/auth/Onboarding'))
 // Member modules
 const Home = lazy(() => import('./pages/Home'))
 const Community = lazy(() => import('./pages/community/Community'))
+const PostDetail = lazy(() => import('./pages/community/PostDetail'))
 const SOS = lazy(() => import('./pages/sos/SOS'))
+const SosDetail = lazy(() => import('./pages/sos/SosDetail'))
 const Food = lazy(() => import('./pages/food/Food'))
 const FoodDetail = lazy(() => import('./pages/food/FoodDetail'))
 const Marketplace = lazy(() => import('./pages/marketplace/Marketplace'))
 const ListingDetail = lazy(() => import('./pages/marketplace/ListingDetail'))
 const MarketRun = lazy(() => import('./pages/market-run/MarketRun'))
+const MarketRunDetail = lazy(() => import('./pages/market-run/MarketRunDetail'))
 const Luggage = lazy(() => import('./pages/luggage/Luggage'))
+const LuggageDetail = lazy(() => import('./pages/luggage/LuggageDetail'))
 const Parties = lazy(() => import('./pages/parties/Parties'))
+const PartyDetail = lazy(() => import('./pages/parties/PartyDetail'))
 const Bestie = lazy(() => import('./pages/bestie/Bestie'))
 const Businesses = lazy(() => import('./pages/businesses/Businesses'))
 const BusinessDetail = lazy(() => import('./pages/businesses/BusinessDetail'))
@@ -69,14 +74,19 @@ export default function App() {
           <Route path="/app" element={<MemberLayout />}>
             <Route index element={<Home />} />
             <Route path="community" element={<Community />} />
+            <Route path="community/:id" element={<PostDetail />} />
             <Route path="sos" element={<SOS />} />
+            <Route path="sos/:id" element={<SosDetail />} />
             <Route path="food" element={<Food />} />
             <Route path="food/:id" element={<FoodDetail />} />
             <Route path="marketplace" element={<Marketplace />} />
             <Route path="marketplace/:id" element={<ListingDetail />} />
             <Route path="market-run" element={<MarketRun />} />
+            <Route path="market-run/:id" element={<MarketRunDetail />} />
             <Route path="luggage" element={<Luggage />} />
+            <Route path="luggage/:id" element={<LuggageDetail />} />
             <Route path="parties" element={<Parties />} />
+            <Route path="parties/:id" element={<PartyDetail />} />
             <Route path="bestie" element={<Bestie />} />
             <Route path="businesses" element={<Businesses />} />
             <Route path="businesses/:id" element={<BusinessDetail />} />

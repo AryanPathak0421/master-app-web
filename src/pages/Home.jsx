@@ -488,7 +488,7 @@ export default function Home() {
 
           <div className="flex min-w-0 w-full gap-3 overflow-x-auto no-scrollbar pb-1">
             {parties.map((e) => (
-              <Link key={e.id} to="/app/parties" className="card-interactive group w-64 shrink-0 overflow-hidden">
+              <Link key={e.id} to={`/app/parties/${e.id}`} className="card-interactive group w-64 shrink-0 overflow-hidden">
                 <div className="relative h-28 overflow-hidden bg-canvas">
                   <img src={e.image} alt={e.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark/65 via-transparent to-transparent" />
@@ -515,7 +515,7 @@ export default function Home() {
 
         {/* Active Market Runs & Share Luggage Split */}
         <section className="grid gap-3 sm:grid-cols-2">
-          <Link to="/app/market-run" className="card-interactive flex items-center gap-3.5 p-4">
+          <Link to={`/app/market-run/${marketRuns[0].id}`} className="card-interactive flex items-center gap-3.5 p-4">
             <img src="/media/courier-route.gif" alt="" className="h-12 w-14 shrink-0 rounded-xl bg-success/10 p-1 object-contain" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
@@ -528,7 +528,7 @@ export default function Home() {
             <ChevronRight className="h-4 w-4 shrink-0 text-ink-soft" />
           </Link>
 
-          <Link to="/app/luggage" className="card-interactive flex items-center gap-3.5 p-4">
+          <Link to={`/app/luggage/${luggageTrips[0].id}`} className="card-interactive flex items-center gap-3.5 p-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Luggage className="h-6 w-6" />
             </span>

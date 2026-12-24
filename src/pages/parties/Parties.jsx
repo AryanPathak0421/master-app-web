@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { PartyPopper, Plus, MapPin, Users, CalendarDays, Lock } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
 import Button from '../../components/ui/Button'
@@ -18,7 +19,7 @@ function PartyCard({ e, onJoin }) {
   const full = e.joined >= e.seats
   return (
     <div className="card-interactive group overflow-hidden">
-      <div className="relative h-36 overflow-hidden bg-canvas">
+      <Link to={`/app/parties/${e.id}`} className="relative block h-36 overflow-hidden bg-canvas">
         <img
           src={e.image}
           alt={e.name}
@@ -29,9 +30,11 @@ function PartyCard({ e, onJoin }) {
         <Badge tone={typeTone[e.type]} className="absolute left-2.5 top-2.5 shadow-sm">
           {e.type}{e.type === 'Paid' ? ` • ${inr(e.fee)}` : ''}
         </Badge>
-      </div>
+      </Link>
       <div className="p-4">
-        <h3 className="text-base font-bold text-ink line-clamp-1">{e.name}</h3>
+        <Link to={`/app/parties/${e.id}`} className="block">
+          <h3 className="text-base font-bold text-ink transition hover:text-primary line-clamp-1">{e.name}</h3>
+        </Link>
         <div className="mt-1.5 flex items-center gap-2 text-sm text-ink-soft">
           <Avatar name={e.host} size="xs" />
           <span className="flex items-center gap-1">{e.host} {e.verified && <VerifiedBadge className="h-3.5 w-3.5" />}</span>

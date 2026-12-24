@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Luggage as LuggageIcon, Plane, Train, ChevronRight, Plus, AlertTriangle, CalendarDays, Weight, Star } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
 import Button from '../../components/ui/Button'
@@ -69,7 +70,10 @@ export default function Luggage() {
                 <span className="flex items-center gap-1 text-ink-soft"><Weight className="h-3.5 w-3.5 text-primary" /> up to {t.capacity}</span>
                 <span className="tabular font-extrabold text-ink">{inr(t.price)}</span>
               </div>
-              <Button size="sm" onClick={() => setBook(t)}>Book <ChevronRight className="h-4 w-4" /></Button>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" as={Link} to={`/app/luggage/${t.id}`}>Details</Button>
+                <Button size="sm" onClick={() => setBook(t)}>Book <ChevronRight className="h-4 w-4" /></Button>
+              </div>
             </div>
           </div>
         ))}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Heart, MessageCircle, Share2, Bookmark, MoreHorizontal, MapPin, CalendarDays, Check, Pin } from 'lucide-react'
 import Avatar from '../ui/Avatar'
 import { Badge, VerifiedBadge } from '../ui/Badge'
@@ -32,7 +33,9 @@ export default function PostCard({ post }) {
         </div>
       </header>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-ink">{post.content}</p>
+      <Link to={`/app/community/${post.id}`} className="mt-3 block text-[15px] leading-relaxed text-ink transition hover:text-primary/90">
+        {post.content}
+      </Link>
 
       {post.image && typeof post.image === 'string' && (
         <div className="group relative mt-3.5 overflow-hidden rounded-xl border border-line/80 bg-canvas">
@@ -102,10 +105,10 @@ export default function PostCard({ post }) {
           <Heart className={cn('h-[18px] w-[18px]', liked && 'fill-danger')} />
           <span className="tabular">{post.likes + (liked ? 1 : 0)}</span>
         </button>
-        <button className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition hover:bg-canvas hover:text-ink">
+        <Link to={`/app/community/${post.id}`} className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition hover:bg-canvas hover:text-ink">
           <MessageCircle className="h-[18px] w-[18px]" />
           <span className="tabular">{post.comments}</span>
-        </button>
+        </Link>
         <button
           onClick={() => toast('Link copied to share', { type: 'info' })}
           className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition hover:bg-canvas hover:text-ink"

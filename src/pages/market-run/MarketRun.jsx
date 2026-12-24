@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ShoppingCart, Plus, Trash2, ChevronRight } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
 import Button from '../../components/ui/Button'
@@ -79,7 +80,8 @@ export default function MarketRun() {
                 <div><p className="text-xs text-ink-soft">Back by</p><p className="font-semibold text-ink">{r.back}</p></div>
                 <div><p className="text-xs text-ink-soft">Service fee</p><p className="tabular font-bold text-success">{inr(r.fee)}</p></div>
               </div>
-              <div className="mt-3 flex justify-end">
+              <div className="mt-3 flex justify-end gap-2">
+                <Button size="sm" variant="outline" as={Link} to={`/app/market-run/${r.id}`}>View trip</Button>
                 <Button size="sm" disabled={r.slots - r.used <= 0} onClick={() => setJoinRun(r)}>Add my list <ChevronRight className="h-4 w-4" /></Button>
               </div>
             </div>

@@ -41,8 +41,10 @@ function RequestCard({ r, onOpen }) {
           </div>
         </div>
 
-        <h3 className="mt-3 text-base font-extrabold leading-snug text-ink">{r.title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{r.description}</p>
+        <Link to={`/app/sos/${r.id}`} className="mt-3 block">
+          <h3 className="text-base font-extrabold leading-snug text-ink transition hover:text-primary">{r.title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{r.description}</p>
+        </Link>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-2.5 text-xs text-ink-soft">
           <span className="inline-flex items-center gap-1 rounded-lg bg-canvas px-2 py-1 font-semibold text-ink">
